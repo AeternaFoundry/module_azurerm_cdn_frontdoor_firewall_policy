@@ -100,5 +100,15 @@ resource "azurerm_cdn_frontdoor_firewall_policy" "cdn_frontdoor_firewall_policie
       version = managed_rule.value.version
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
