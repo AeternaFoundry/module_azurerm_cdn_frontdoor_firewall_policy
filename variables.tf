@@ -250,7 +250,7 @@ EOT
         contains(["Standard_AzureFrontDoor", "Premium_AzureFrontDoor"], v.sku_name)
       )
     ])
-    error_message = "must be one of: Standard_AzureFrontDoor, Premium_AzureFrontDoor"
+    error_message = "must be one of: \"Standard_AzureFrontDoor\", \"Premium_AzureFrontDoor\""
   }
   validation {
     condition = alltrue([
@@ -258,7 +258,7 @@ EOT
         contains(["Detection", "Prevention"], v.mode)
       )
     ])
-    error_message = "must be one of: Detection, Prevention"
+    error_message = "must be one of: \"Detection\", \"Prevention\""
   }
   validation {
     condition = alltrue([
@@ -306,7 +306,7 @@ EOT
         v.custom_rule == null || alltrue([for item in v.custom_rule : (contains(["MatchRule", "RateLimitRule"], item.type))])
       )
     ])
-    error_message = "must be one of: MatchRule, RateLimitRule"
+    error_message = "must be one of: \"MatchRule\", \"RateLimitRule\""
   }
   validation {
     condition = alltrue([
@@ -314,7 +314,7 @@ EOT
         v.custom_rule == null || alltrue([for item in v.custom_rule : (contains(["Allow", "Block", "Log", "Redirect", "JSChallenge", "CAPTCHA"], item.action))])
       )
     ])
-    error_message = "must be one of: Allow, Block, Log, Redirect, JSChallenge, CAPTCHA"
+    error_message = "must be one of: \"Allow\", \"Block\", \"Log\", \"Redirect\", \"JSChallenge\", \"CAPTCHA\""
   }
   validation {
     condition = alltrue([
@@ -322,7 +322,7 @@ EOT
         v.custom_rule == null || alltrue([for item in v.custom_rule : (item.match_condition == null || alltrue([for item in item.match_condition : (contains(["Cookies", "PostArgs", "QueryString", "RemoteAddr", "RequestBody", "RequestHeader", "RequestMethod", "RequestUri", "SocketAddr"], item.match_variable))]))])
       )
     ])
-    error_message = "must be one of: Cookies, PostArgs, QueryString, RemoteAddr, RequestBody, RequestHeader, RequestMethod, RequestUri, SocketAddr"
+    error_message = "must be one of: \"Cookies\", \"PostArgs\", \"QueryString\", \"RemoteAddr\", \"RequestBody\", \"RequestHeader\", \"RequestMethod\", \"RequestUri\", \"SocketAddr\""
   }
   validation {
     condition = alltrue([
@@ -338,7 +338,7 @@ EOT
         v.custom_rule == null || alltrue([for item in v.custom_rule : (item.match_condition == null || alltrue([for item in item.match_condition : (contains(["Any", "BeginsWith", "Contains", "EndsWith", "Equal", "GeoMatch", "GreaterThan", "GreaterThanOrEqual", "IPMatch", "LessThan", "LessThanOrEqual", "RegEx"], item.operator))]))])
       )
     ])
-    error_message = "must be one of: Any, BeginsWith, Contains, EndsWith, Equal, GeoMatch, GreaterThan, GreaterThanOrEqual, IPMatch, LessThan, LessThanOrEqual, RegEx"
+    error_message = "must be one of: \"Any\", \"BeginsWith\", \"Contains\", \"EndsWith\", \"Equal\", \"GeoMatch\", \"GreaterThan\", \"GreaterThanOrEqual\", \"IPMatch\", \"LessThan\", \"LessThanOrEqual\", \"RegEx\""
   }
   validation {
     condition = alltrue([
@@ -354,7 +354,7 @@ EOT
         v.custom_rule == null || alltrue([for item in v.custom_rule : (item.match_condition == null || alltrue([for item in item.match_condition : (item.transforms == null || (alltrue([for x in item.transforms : contains(["Lowercase", "RemoveNulls", "Trim", "UrlDecode", "UrlEncode", "Uppercase"], x)])))]))])
       )
     ])
-    error_message = "must be one of: Lowercase, RemoveNulls, Trim, UrlDecode, UrlEncode, Uppercase"
+    error_message = "must be one of: \"Lowercase\", \"RemoveNulls\", \"Trim\", \"UrlDecode\", \"UrlEncode\", \"Uppercase\""
   }
   validation {
     condition = alltrue([
@@ -378,7 +378,7 @@ EOT
         v.managed_rule == null || alltrue([for item in v.managed_rule : (contains(["Allow", "Log", "Block", "Redirect"], item.action))])
       )
     ])
-    error_message = "must be one of: Allow, Log, Block, Redirect"
+    error_message = "must be one of: \"Allow\", \"Log\", \"Block\", \"Redirect\""
   }
   validation {
     condition = alltrue([
@@ -386,7 +386,7 @@ EOT
         v.managed_rule == null || alltrue([for item in v.managed_rule : (item.exclusion == null || alltrue([for item in item.exclusion : (contains(["QueryStringArgNames", "RequestBodyJsonArgNames", "RequestBodyPostArgNames", "RequestCookieNames", "RequestHeaderNames"], item.match_variable))]))])
       )
     ])
-    error_message = "must be one of: QueryStringArgNames, RequestBodyJsonArgNames, RequestBodyPostArgNames, RequestCookieNames, RequestHeaderNames"
+    error_message = "must be one of: \"QueryStringArgNames\", \"RequestBodyJsonArgNames\", \"RequestBodyPostArgNames\", \"RequestCookieNames\", \"RequestHeaderNames\""
   }
   validation {
     condition = alltrue([
@@ -394,7 +394,7 @@ EOT
         v.managed_rule == null || alltrue([for item in v.managed_rule : (item.exclusion == null || alltrue([for item in item.exclusion : (contains(["Contains", "EndsWith", "Equals", "EqualsAny", "StartsWith"], item.operator))]))])
       )
     ])
-    error_message = "must be one of: Contains, EndsWith, Equals, EqualsAny, StartsWith"
+    error_message = "must be one of: \"Contains\", \"EndsWith\", \"Equals\", \"EqualsAny\", \"StartsWith\""
   }
   validation {
     condition = alltrue([
@@ -418,7 +418,7 @@ EOT
         v.managed_rule == null || alltrue([for item in v.managed_rule : (item.override == null || alltrue([for item in item.override : (item.exclusion == null || alltrue([for item in item.exclusion : (contains(["QueryStringArgNames", "RequestBodyJsonArgNames", "RequestBodyPostArgNames", "RequestCookieNames", "RequestHeaderNames"], item.match_variable))]))]))])
       )
     ])
-    error_message = "must be one of: QueryStringArgNames, RequestBodyJsonArgNames, RequestBodyPostArgNames, RequestCookieNames, RequestHeaderNames"
+    error_message = "must be one of: \"QueryStringArgNames\", \"RequestBodyJsonArgNames\", \"RequestBodyPostArgNames\", \"RequestCookieNames\", \"RequestHeaderNames\""
   }
   validation {
     condition = alltrue([
@@ -426,7 +426,7 @@ EOT
         v.managed_rule == null || alltrue([for item in v.managed_rule : (item.override == null || alltrue([for item in item.override : (item.exclusion == null || alltrue([for item in item.exclusion : (contains(["Contains", "EndsWith", "Equals", "EqualsAny", "StartsWith"], item.operator))]))]))])
       )
     ])
-    error_message = "must be one of: Contains, EndsWith, Equals, EqualsAny, StartsWith"
+    error_message = "must be one of: \"Contains\", \"EndsWith\", \"Equals\", \"EqualsAny\", \"StartsWith\""
   }
   validation {
     condition = alltrue([
@@ -450,7 +450,7 @@ EOT
         v.managed_rule == null || alltrue([for item in v.managed_rule : (item.override == null || alltrue([for item in item.override : (item.rule == null || alltrue([for item in item.rule : (item.exclusion == null || alltrue([for item in item.exclusion : (contains(["QueryStringArgNames", "RequestBodyJsonArgNames", "RequestBodyPostArgNames", "RequestCookieNames", "RequestHeaderNames"], item.match_variable))]))]))]))])
       )
     ])
-    error_message = "must be one of: QueryStringArgNames, RequestBodyJsonArgNames, RequestBodyPostArgNames, RequestCookieNames, RequestHeaderNames"
+    error_message = "must be one of: \"QueryStringArgNames\", \"RequestBodyJsonArgNames\", \"RequestBodyPostArgNames\", \"RequestCookieNames\", \"RequestHeaderNames\""
   }
   validation {
     condition = alltrue([
@@ -458,7 +458,7 @@ EOT
         v.managed_rule == null || alltrue([for item in v.managed_rule : (item.override == null || alltrue([for item in item.override : (item.rule == null || alltrue([for item in item.rule : (item.exclusion == null || alltrue([for item in item.exclusion : (contains(["Contains", "EndsWith", "Equals", "EqualsAny", "StartsWith"], item.operator))]))]))]))])
       )
     ])
-    error_message = "must be one of: Contains, EndsWith, Equals, EqualsAny, StartsWith"
+    error_message = "must be one of: \"Contains\", \"EndsWith\", \"Equals\", \"EqualsAny\", \"StartsWith\""
   }
   validation {
     condition = alltrue([
@@ -474,7 +474,7 @@ EOT
         v.managed_rule == null || alltrue([for item in v.managed_rule : (item.override == null || alltrue([for item in item.override : (item.rule == null || alltrue([for item in item.rule : (contains(["Allow", "AnomalyScoring", "Block", "CAPTCHA", "JSChallenge", "Log", "Redirect"], item.action))]))]))])
       )
     ])
-    error_message = "must be one of: Allow, AnomalyScoring, Block, CAPTCHA, JSChallenge, Log, Redirect"
+    error_message = "must be one of: \"Allow\", \"AnomalyScoring\", \"Block\", \"CAPTCHA\", \"JSChallenge\", \"Log\", \"Redirect\""
   }
   validation {
     condition = alltrue([
@@ -482,7 +482,7 @@ EOT
         v.log_scrubbing == null || (alltrue([for item in v.log_scrubbing.scrubbing_rule : (contains(["QueryStringArgNames", "RequestBodyJsonArgNames", "RequestBodyPostArgNames", "RequestCookieNames", "RequestHeaderNames", "RequestIPAddress", "RequestUri"], item.match_variable))]))
       )
     ])
-    error_message = "must be one of: QueryStringArgNames, RequestBodyJsonArgNames, RequestBodyPostArgNames, RequestCookieNames, RequestHeaderNames, RequestIPAddress, RequestUri"
+    error_message = "must be one of: \"QueryStringArgNames\", \"RequestBodyJsonArgNames\", \"RequestBodyPostArgNames\", \"RequestCookieNames\", \"RequestHeaderNames\", \"RequestIPAddress\", \"RequestUri\""
   }
   validation {
     condition = alltrue([
@@ -490,7 +490,7 @@ EOT
         v.log_scrubbing == null || (alltrue([for item in v.log_scrubbing.scrubbing_rule : (item.operator == null || (contains(["Equals", "EqualsAny"], item.operator)))]))
       )
     ])
-    error_message = "must be one of: Equals, EqualsAny"
+    error_message = "must be one of: \"Equals\", \"EqualsAny\""
   }
   validation {
     condition = alltrue([
