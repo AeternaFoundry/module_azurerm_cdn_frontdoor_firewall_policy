@@ -215,6 +215,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.cdn_frontdoor_firewall_policies : (
+        can(regex("(^[a-zA-Z])([\\da-zA-Z]{0,127})$", v.name))
+      )
+    ])
+    error_message = "must be between 1 and 128 characters in length, must begin with a letter and may only contain letters and numbers"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cdn_frontdoor_firewall_policies : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -508,6 +516,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
